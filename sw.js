@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lens-v32';
+const CACHE_NAME = 'lens-v33';
 const BASE = '/L.E.N.S.';
 
 const PRECACHE_URLS = [
