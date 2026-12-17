@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101820">
+  <title>Fiber Finder — Faulkner Foundry</title>
+  <link rel="icon" href="assets/foundry-mark.jpg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="chassis">
+    <header class="header">
+      <img class="foundry-mark" src="assets/foundry-mark.jpg" width="58" height="58" alt="Faulkner Foundry anvil and double-F symbol">
+      <div class="brand"><span>FAULKNER FOUNDRY</span><strong>FIBER FINDER</strong></div>
+      <a class="back-to-lens" id="lensBack" href="../index.html" hidden>‹ L.E.N.S.</a>
+      <span class="power-led" aria-hidden="true"></span>
+    </header>
+
+    <div class="workspace" id="workspace">
+      <section class="work-controls" aria-label="Fiber Finder controls">
+        <nav class="view-switch" aria-label="Finder views">
+          <button class="view-tab is-active" id="strandTab" type="button" aria-pressed="true">BY STRAND</button>
+          <button class="view-tab" id="ribbonTab" type="button" aria-pressed="false">BY RIBBON</button>
+          <span class="view-separator" aria-hidden="true"></span>
+          <button class="chart-button" id="chartButton" type="button" aria-label="Open full fiber and ribbon chart"><span aria-hidden="true">▦</span> CHART</button>
+        </nav>
+
+        <div class="meter">
+          <label id="meterLabel" for="numberInput">ENTER STRAND NUMBER</label>
+          <div class="meter-input">
+            <button class="step-button" id="decrement" type="button" aria-label="Previous strand">−</button>
+            <input id="numberInput" type="text" inputmode="numeric" autocomplete="off" pattern="[0-9]*" placeholder="—" aria-describedby="inputHelp" maxlength="15">
+            <button class="step-button" id="increment" type="button" aria-label="Next strand">+</button>
+          </div>
+          <span id="inputHelp">Enter a whole strand number</span>
+        </div>
+
+        <section class="result" id="result" aria-live="polite" aria-label="Lookup result">
+          <div class="result-top"><span id="resultLabel">STRAND COLOR</span><span class="result-swatch" id="resultSwatch" aria-hidden="true"></span></div>
+          <div class="result-primary"><strong id="resultNumber">—</strong><strong id="resultColor">Enter a strand</strong></div>
+          <div class="result-details"><span><small id="detailLeftLabel">POSITION</small><strong id="detailLeft">—</strong></span><span class="detail-right"><small id="detailRightLabel">RIBBON</small><strong id="detailRight">—</strong></span></div>
+        </section>
+        <p class="validation" id="validation" role="alert" hidden></p>
+
+        <div class="step-row">
+          <button id="previous" type="button"><span aria-hidden="true">‹‹</span> PREV STRAND</button>
+          <button id="next" type="button">NEXT STRAND <span aria-hidden="true">››</span></button>
+        </div>
+      </section>
+
+      <section class="map-panel" id="mapPanel" aria-label="Fiber map">
+        <div class="panel-head"><h1 id="mapTitle">FIBER MAP</h1><span id="mapMeta">12 fiber positions</span></div>
+        <div class="map-content" id="mapContent"></div>
+      </section>
+    </div>
+
+    <section class="chart-view" id="chartView" hidden aria-label="Full fiber and ribbon color chart">
+      <div class="chart-toolbar">
+        <button id="chartBack" type="button">‹ BACK</button>
+        <h1>FULL COLOR CHART</h1>
+        <span>72 RIBBONS · 864 STRANDS</span>
+      </div>
+      <div class="chart-controls">
+        <form id="chartStrandForm"><label for="chartStrand">JUMP TO STRAND</label><input id="chartStrand" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="1–864"><button type="submit">FIND</button></form>
+        <form id="chartRibbonForm"><label for="chartRibbon">JUMP TO RIBBON</label><input id="chartRibbon" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="1–72"><button type="submit">JUMP</button></form>
+      </div>
+      <div class="chart-result" id="chartResult" role="status" aria-live="polite">Select a strand or ribbon to inspect it.</div>
+      <p class="validation" id="chartValidation" role="alert" hidden></p>
+      <div class="chart-scroll" id="chartScroll" role="region" aria-label="Scrollable 864 strand fiber chart" tabindex="0">
+        <table id="chartTable">
+          <thead><tr id="chartHead"><th scope="col" class="frozen">RIBBON<br>COLOR / #</th></tr></thead>
+          <tbody id="chartBody"></tbody>
+        </table>
+      </div>
+      <p class="chart-hint">Scroll down through 72 ribbons and sideways through all 12 fiber colors.</p>
+    </section>
+  </div>
+</body>
+</html>

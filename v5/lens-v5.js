@@ -11,7 +11,7 @@
   ];
   const TOOL_LABELS = {
     otdr:'OTDR Note Maker', results:'Results Corrector', distance:'Distance Converter',
-    ribbon:'Fiber Ribbon Finder', loss:'Fiber Loss Calculator', fire:'ACE Fire Tool'
+    ribbon:'Fiber Finder', loss:'Fiber Loss Calculator', fire:'ACE Fire Tool'
   };
 
   const $ = id => document.getElementById(id);

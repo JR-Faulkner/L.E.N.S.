@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lens-v30';
+const CACHE_NAME = 'lens-v31';
 const BASE = '/L.E.N.S.';
 
 const PRECACHE_URLS = [
@@ -19,6 +19,10 @@ const PRECACHE_URLS = [
   BASE + '/v5/tether-tinker.css',
   BASE + '/v5/tether-tinker.js',
   BASE + '/v5/tether-speed.js',
+  BASE + '/v5/fiber-finder/index.html',
+  BASE + '/v5/fiber-finder/styles.css',
+  BASE + '/v5/fiber-finder/app.js',
+  BASE + '/v5/fiber-finder/assets/foundry-mark.jpg',
 
   BASE + '/assets/banner/LENS_banner_no_theme.webp',
   BASE + '/assets/banner/LENS_banner_no_theme_mobile.webp',
