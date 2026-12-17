@@ -13,7 +13,7 @@
   const state = { mode: 'strand', strand: null, ribbon: null, selectedStrand: null };
   const els = Object.fromEntries([
     'workspace', 'strandTab', 'ribbonTab', 'chartButton', 'numberInput',
-    'meterLabel', 'inputHelp', 'decrement', 'increment', 'previous', 'next',
+    'meterLabel', 'decrement', 'increment', 'previous', 'next',
     'result', 'resultLabel', 'resultSwatch', 'resultNumber', 'resultColor',
     'detailLeftLabel', 'detailLeft', 'detailRightLabel', 'detailRight',
     'validation', 'mapTitle', 'mapMeta', 'mapContent', 'chartView', 'chartBack',
@@ -57,22 +57,26 @@
   function svgMap(ribbon, selected) {
     const base = (ribbon - 1) * 12;
     const paths = COLORS.map((color, i) => {
-      const x = 31 + i * 47;
       const n = base + i + 1;
       const chosen = n === selected;
-      const path = `M ${x} 52 C ${x + 6} 92 ${x - 6} 134 ${x} 188`;
-      return `<g role="button" tabindex="0" data-strand="${n}" aria-label="Strand ${n}, ${color.name}, position ${i + 1} of ribbon ${ribbon}" class="map-fiber ${chosen ? 'selected-glow' : ''}" style="--selected-color:${color.hex}">
-        ${chosen ? `<rect x="${x-18}" y="3" width="36" height="38" rx="5" fill="#764b2b" stroke="#ffd779" stroke-width="2"/>` : ''}
-        <text class="map-number ${color.name === 'Black' ? 'black-number' : ''}" x="${x}" y="27" text-anchor="middle" fill="${colorText(color)}" font-size="${chosen ? 15 : 12}">${n}</text>
+      const y = 57 + i * 28;
+      const centerY = 147 + i * 11;
+      const path = `M 103 ${y} H 147 C 194 ${y} 207 ${centerY} 271 ${centerY} H 317 C 383 ${centerY} 396 ${y} 443 ${y} H 487`;
+      return `<g role="button" tabindex="0" data-strand="${n}" aria-label="Position ${i + 1}, strand ${n}, ${color.name}, ribbon ${ribbon}" class="map-fiber ${chosen ? 'selected-glow' : ''}" style="--selected-color:${color.hex}">
+        ${chosen ? `<rect class="selected-row" x="9" y="${y - 13}" width="572" height="27" rx="5"/>` : ''}
+        <text class="map-number ${color.name === 'Black' ? 'black-number' : ''}" x="55" y="${y + 7}" text-anchor="middle" fill="${colorText(color)}" font-size="21">${String(i + 1).padStart(2, '0')}</text>
         <path class="fiber-line fiber-line-under" d="${path}"/><path class="fiber-line fiber-line-color" stroke="${color.hex}" d="${path}"/>
         <path class="fiber-line fiber-line-glint" d="${path}"/>
-        <text x="${x}" y="211" text-anchor="middle" fill="#aebec9" font-size="11">${i + 1}</text>
+        <circle class="fiber-end" cx="103" cy="${y}" r="5.5" fill="${color.hex}"/><circle class="fiber-end" cx="487" cy="${y}" r="5.5" fill="${color.hex}"/>
+        <text class="map-number ${color.name === 'Black' ? 'black-number' : ''}" x="537" y="${y + 7}" text-anchor="middle" fill="${colorText(color)}" font-size="21">${n}</text>
       </g>`;
     }).join('');
-    return `<svg class="fiber-svg" viewBox="0 0 590 225" role="img" aria-label="Ribbon ${ribbon}, strands ${base + 1} through ${base + 12}, color coded by position">
-      <rect x="10" y="37" width="570" height="164" rx="15" fill="#112331" stroke="#536b78" stroke-width="2"/>
-      <path d="M 20 50 H 570 M 20 189 H 570" stroke="#ff9e2b" stroke-width="2" opacity=".7"/>
+    return `<svg class="fiber-svg" viewBox="0 0 590 392" role="img" aria-label="Ribbon ${ribbon}, strands ${base + 1} through ${base + 12}, color coded by position">
+      <defs><pattern id="mapGrid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M 28 0 H 0 V 28" fill="none" stroke="#577383" stroke-opacity=".16"/></pattern></defs>
+      <rect width="590" height="392" fill="#07151e"/><rect width="590" height="392" fill="url(#mapGrid)"/>
+      <text class="map-heading" x="55" y="24" text-anchor="middle">POSITION</text><text class="map-heading" x="537" y="24" text-anchor="middle">STRAND</text>
       ${paths}
+      <g class="cable-clamps" aria-hidden="true"><rect x="274" y="115" width="9" height="178" rx="3"/><rect x="306" y="115" width="9" height="178" rx="3"/><path d="M 274 118 H 283 M 306 118 H 315 M 274 289 H 283 M 306 289 H 315"/></g>
     </svg>`;
   }
 
@@ -130,7 +134,6 @@
     els.strandTab.setAttribute('aria-pressed', String(isStrand));
     els.ribbonTab.setAttribute('aria-pressed', String(!isStrand));
     els.meterLabel.textContent = isStrand ? 'ENTER STRAND NUMBER' : 'ENTER RIBBON NUMBER';
-    els.inputHelp.textContent = isStrand ? 'Whole numbers 1–864' : 'Whole numbers 1–72';
     els.numberInput.setAttribute('aria-label', isStrand ? 'Strand number' : 'Ribbon number');
     els.decrement.setAttribute('aria-label', `Previous ${isStrand ? 'strand' : 'ribbon'}`);
     els.increment.setAttribute('aria-label', `Next ${isStrand ? 'strand' : 'ribbon'}`);
