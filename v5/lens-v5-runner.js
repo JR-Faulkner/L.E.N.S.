@@ -5,7 +5,7 @@
     otdr:     { label: 'OTDR Note Maker', accent: '#ff443d' },
     results:  { label: 'Results Corrector', accent: '#6fe83a' },
     distance: { label: 'Distance Converter', accent: '#18c9ff' },
-    ribbon:   { label: 'Fiber Ribbon Finder', accent: '#a65cff' },
+    ribbon:   { label: 'Fiber Finder', accent: '#a65cff', direct: true, src: 'fiber-finder/index.html' },
     loss:     { label: 'Fiber Loss Calculator', accent: '#ffc928' },
     fire:     { label: 'ACE Fire Tool', accent: '#ff7a18' },
     tether:   { label: 'Tether-Tinker', accent: '#45e0c5', native: true, src: 'tether-tinker.html' }
@@ -97,6 +97,12 @@
   function openTool(tool, query = ''){
     const meta = TOOL_MAP[tool];
     if(!meta) return;
+    if(meta.direct){
+      const params = new URLSearchParams(query || '');
+      params.set('from','lens');
+      window.location.href = `${meta.src}?${params.toString()}`;
+      return;
+    }
     buildRunner();
     if(!runner || !frame) return;
 
